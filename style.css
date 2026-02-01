@@ -1,0 +1,177 @@
+:root {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --board-bg: #1e1e1e;
+    --cell-bg: #2d2d2d;
+    --cell-hover: #3d3d3d;
+    --accent: #bb86fc;
+    --player-x: #03dac6;
+    --player-o: #cf6679;
+    --success: #03dac6;
+    --warning: #ffb74d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background-color: var(--board-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+}
+
+/* Header & Status */
+header {
+    margin-bottom: 1.5rem;
+}
+
+h1 {
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    background-color: #333;
+}
+.status-badge.connected { background-color: rgba(3, 218, 198, 0.2); color: var(--success); }
+.status-badge.connecting { background-color: rgba(255, 183, 77, 0.2); color: var(--warning); }
+.status-badge.error { background-color: rgba(207, 102, 121, 0.2); color: var(--player-o); }
+
+.game-info {
+    margin-bottom: 1.5rem;
+}
+
+.player-role {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #888;
+}
+
+.turn-indicator {
+    font-size: 1.5rem;
+    font-weight: bold;
+    min-height: 1.8rem;
+}
+
+/* Board */
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    aspect-ratio: 1;
+}
+
+.cell {
+    background-color: var(--cell-bg);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    user-select: none;
+}
+
+.cell:hover:not(.taken) {
+    background-color: var(--cell-hover);
+}
+
+.cell.taken {
+    cursor: default;
+}
+
+.cell.x { color: var(--player-x); }
+.cell.o { color: var(--player-o); }
+
+.cell.win {
+    background-color: rgba(187, 134, 252, 0.2);
+    border: 2px solid var(--accent);
+}
+
+/* Result Overlay/Section */
+.game-result {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+.game-result.hidden {
+    display: none;
+}
+.btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+}
+.btn:hover {
+    filter: brightness(1.1);
+}
+
+/* Share Link */
+.room-info {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #333;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.link-box {
+    display: flex;
+    margin-top: 5px;
+    gap: 5px;
+}
+
+.link-box input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #444;
+    background: #222;
+    color: #ccc;
+    font-size: 0.8rem;
+}
+
+.link-box button {
+    padding: 8px 12px;
+    background: #444;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.link-box button:active {
+    background: #555;
+}

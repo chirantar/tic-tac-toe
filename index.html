@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    
+    <!-- Config and Game Logic -->
+    <script src="firebase-config.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tic-Tac-Toe</h1>
+            <div id="connection-status" class="status-badge connecting">Connecting...</div>
+        </header>
+
+        <section class="game-info">
+            <div id="player-role" class="player-role">?</div>
+            <div id="turn-indicator" class="turn-indicator">Waiting for players...</div>
+        </section>
+
+        <div class="game-board" id="game-board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+
+        <div id="game-result" class="game-result hidden">
+            <h2 id="result-message"></h2>
+            <button id="restart-btn" class="btn">Play Again</button>
+        </div>
+
+        <section class="room-info">
+            <p>Share this link to play:</p>
+            <div class="link-box">
+                <input type="text" id="share-link" readonly>
+                <button id="copy-btn">Copy</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Main Game Script -->
+    <script src="script.js"></script>
+</body>
+</html>
